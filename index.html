@@ -14,7 +14,7 @@ html, body {
     min-height: 100vh;
     font-family: Verdana, Tahoma, Arial, sans-serif;
     font-size: 11px;
-    background: #F5F5F0;
+    background: #000000;
     overflow-x: hidden;
 }
 
@@ -41,15 +41,22 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 2 L4 24 L10 18 L14 28 L18 26 L14 16 L22 16 Z' fill='%23FFFFFF' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'/></svg>") no-repeat center;
     background-size: contain;
 }
-.custom-cursor.hover { filter: drop-shadow(0 0 3px #0000CC); }
+.custom-cursor.hover { filter: drop-shadow(0 0 3px #A52222); }
 .custom-cursor.click { width: 18px; height: 18px; margin-left: -9px; margin-top: -9px; }
+
+/* ─── SITE SHELL (black corners on ultrawide) ─── */
+.site-shell {
+    width: 100%;
+    background: #000000;
+    min-height: 100vh;
+}
 
 /* ─── BANNER ─── */
 .banner-wrap {
     width: 100%; background: #F5F5F0; text-align: center;
-    padding: 0; border-bottom: 1px solid #C8C8C0;
+    padding: 0; border-bottom: 1px solid #7A1515;
 }
-.banner-wrap img { display: block; width: 100%; max-width: 2172px; height: auto; margin: 0 auto; }
+.banner-wrap img { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; }
 
 /* ─── LAYOUT ─── */
 .page-wrap {
@@ -60,41 +67,29 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
 
 /* ─── HEADER ─── */
 .header {
-    display: flex; align-items: flex-end; justify-content: space-between;
+    display: flex; align-items: center; justify-content: flex-end;
     padding: 10px 4px 12px;
-    border-bottom: 1px solid #C8C8C0; margin-bottom: 12px;
+    border-bottom: 1px solid #7A1515; margin-bottom: 12px;
+    min-height: 24px;
 }
-
-#typewriter {
-    font-family: 'Times New Roman', Times, serif;
-    font-size: 2.2rem; font-weight: bold;
-    color: #000000; letter-spacing: 0.5px;
-    min-height: 1.2em; line-height: 1.2;
-}
-#typed-text { color: #000000; }
-#typewriter .cursor {
-    display: inline-block; width: 3px; height: 0.85em;
-    margin-left: 2px; background: #000000;
-    animation: blink 0.9s step-end infinite; vertical-align: middle;
-}
-@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
 
 .header-right { font-size: 10px; color: #666666; text-align: right; }
-.header-right a { color: #0000CC; text-decoration: underline; }
+.header-right a { color: #8B1A1A; text-decoration: underline; }
+.header-right a:hover { color: #A52222; }
 .header-right strong { color: #000000; }
 
 /* ─── LINK BAR ─── */
 .link-bar {
     display: flex; flex-wrap: wrap; gap: 6px 18px;
     padding: 8px 0 10px;
-    border-bottom: 1px solid #C8C8C0; margin-bottom: 12px;
+    border-bottom: 1px solid #7A1515; margin-bottom: 12px;
 }
 .link-bar a {
-    color: #0000CC; text-decoration: underline;
+    color: #8B1A1A; text-decoration: underline;
     font-size: 11px; font-weight: bold;
     text-transform: uppercase; letter-spacing: 0.3px;
 }
-.link-bar a:hover { color: #CC0000; }
+.link-bar a:hover { color: #A52222; }
 
 /* ─── MAIN LAYOUT ─── */
 .main-grid {
@@ -115,34 +110,35 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
 /* ─── BOXES ─── */
 .box {
     background: #FFFFFF;
-    border: 1px solid #B0B0A8;
+    border: 1px solid #7A1515;
     margin-bottom: 10px;
 }
 .box-title {
-    background: #E8E4D8;
-    border-bottom: 1px solid #B0B0A8;
+    background: #8B1A1A;
+    border-bottom: 1px solid #7A1515;
     padding: 4px 8px;
-    font-size: 11px; font-weight: bold; color: #000000;
+    font-size: 11px; font-weight: bold; color: #FFFFFF;
 }
 .box-body {
     padding: 8px 10px;
     font-size: 11px; line-height: 1.5; color: #333333;
 }
-.box-body a { color: #0000CC; text-decoration: underline; }
-.box-body a:hover { color: #CC0000; }
+.box-body a { color: #8B1A1A; text-decoration: underline; }
+.box-body a:hover { color: #A52222; }
 
-/* ─── C++ LOGO (inline, transparent) ─── */
-.logo-frame {
+/* ─── ASCII FACES (iframe, no box) ─── */
+.faces-frame {
     position: relative;
     width: 100%;
-    height: 160px;
+    height: 200px;
     overflow: hidden;
     background: transparent;
 }
-.logo-frame canvas {
+.faces-frame iframe {
     display: block;
     width: 100%;
     height: 100%;
+    border: 0;
     background: transparent;
 }
 
@@ -169,7 +165,7 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     gap: 16px;
     margin-bottom: 20px;
     padding-bottom: 16px;
-    border-bottom: 1px solid #C8C8C0;
+    border-bottom: 1px solid #7A1515;
 }
 .school-header .sampad-frame {
     flex-shrink: 0;
@@ -184,7 +180,7 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     gap: 10px;
     padding: 14px 16px;
     background: #FFFFFF;
-    border: 1px solid #B0B0A8;
+    border: 1px solid #7A1515;
     margin-bottom: 8px;
     font-family: 'Times New Roman', Times, serif;
     font-size: 1.1rem;
@@ -229,13 +225,13 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     font-family: 'Times New Roman', Times, serif;
     font-size: 1.1rem;
     font-weight: bold;
-    color: #0000CC;
+    color: #8B1A1A;
     text-decoration: underline;
     letter-spacing: 0.5px;
 }
-.marquee-track a:hover { color: #CC0000; }
+.marquee-track a:hover { color: #A52222; }
 .marquee-sep {
-    color: #888888;
+    color: #B03030;
     margin: 0 14px;
     font-weight: bold;
     font-size: 1rem;
@@ -271,7 +267,7 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
 }
 .chat-frame.locked .chat-overlay { display: flex; }
 .chat-overlay .panel {
-    background: #FFFFFF; border: 1px solid #B0B0A8;
+    background: #FFFFFF; border: 1px solid #7A1515;
     padding: 12px 14px; max-width: 170px;
     box-shadow: 2px 2px 0 rgba(0,0,0,0.15);
 }
@@ -291,7 +287,7 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     color: #000000; font-weight: bold; font-size: 11px;
     text-decoration: none; letter-spacing: 0.3px;
 }
-.chat-overlay .signin-btn:hover { background: #E0DCD0; color: #0000CC; }
+.chat-overlay .signin-btn:hover { background: #E0DCD0; color: #8B1A1A; }
 .chat-overlay .signin-btn:active {
     border-top: 1px solid #808080;
     border-left: 1px solid #808080;
@@ -301,12 +297,12 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
 
 /* ─── CENTER COLUMN ─── */
 .center-col {
-    background: #FFFFFF; border: 1px solid #B0B0A8;
+    background: #FFFFFF; border: 1px solid #7A1515;
     padding: 12px 14px;
 }
 .center-title {
-    font-size: 12px; font-weight: bold; color: #000000;
-    padding-bottom: 6px; border-bottom: 1px solid #E0E0D8;
+    font-size: 12px; font-weight: bold; color: #8B1A1A;
+    padding-bottom: 6px; border-bottom: 1px solid #7A1515;
     margin-bottom: 10px;
 }
 .link-grid {
@@ -314,16 +310,16 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     gap: 4px 20px; margin-bottom: 14px;
 }
 .link-grid a {
-    color: #0000CC; text-decoration: underline;
+    color: #8B1A1A; text-decoration: underline;
     font-size: 11px; line-height: 1.6;
 }
-.link-grid a:hover { color: #CC0000; }
+.link-grid a:hover { color: #A52222; }
 
 /* ─── BUTTONS ROW ─── */
 .btn-row {
     display: flex; flex-wrap: wrap; gap: 8px;
     margin-top: 12px; padding-top: 12px;
-    border-top: 1px dotted #C8C8C0;
+    border-top: 1px dotted #7A1515;
 }
 .btn-discord, .btn-telegram, .btn-uc {
     display: inline-flex; align-items: center; gap: 5px;
@@ -338,7 +334,7 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     color: #000000; text-decoration: none;
     letter-spacing: 0.3px;
 }
-.btn-discord:hover, .btn-telegram:hover, .btn-uc:hover { background: #E0DCD0; color: #0000CC; }
+.btn-discord:hover, .btn-telegram:hover, .btn-uc:hover { background: #E0DCD0; color: #8B1A1A; }
 .btn-discord:active, .btn-telegram:active, .btn-uc:active {
     border-top: 1px solid #808080;
     border-left: 1px solid #808080;
@@ -352,9 +348,9 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
 /* ─── SHARED PAGE TITLES ─── */
 .templates-title, .exploits-title {
     font-family: 'Times New Roman', Times, serif;
-    font-size: 2rem; font-weight: bold; color: #000000;
+    font-size: 2rem; font-weight: bold; color: #8B1A1A;
     margin-bottom: 16px; padding-bottom: 8px;
-    border-bottom: 1px solid #C8C8C0;
+    border-bottom: 1px solid #7A1515;
 }
 
 /* ─── TEMPLATES PAGE ─── */
@@ -365,14 +361,14 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
 @media (max-width: 600px) { .templates-grid { grid-template-columns: 1fr; } }
 .template-item {
     display: block; background: #FFFFFF;
-    border: 1px solid #B0B0A8; padding: 10px;
+    border: 1px solid #7A1515; padding: 10px;
     text-decoration: none;
     transition: background 0.15s ease;
 }
-.template-item:hover { background: #EEEEEE; }
+.template-item:hover { background: #F0E8E8; }
 .template-item img {
     display: block; width: 100%; height: auto;
-    border: 1px solid #C8C8C0;
+    border: 1px solid #7A1515;
 }
 
 /* ─── EXPLOITS PAGE ─── */
@@ -382,7 +378,7 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     gap: 10px;
     padding: 12px 14px;
     background: #FFFFFF;
-    border: 1px solid #B0B0A8;
+    border: 1px solid #7A1515;
     margin-bottom: 8px;
 }
 .exploit-dot {
@@ -420,7 +416,7 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     margin-top: 4px;
     padding: 4px 6px;
     background: #F5F5F0;
-    border: 1px solid #D0D0C8;
+    border: 1px solid #7A1515;
     font-family: 'Courier New', Courier, monospace;
     font-size: 10px;
     color: #000000;
@@ -447,7 +443,7 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     width: 100%;
 }
 .tos-titlebar {
-    background: #000080;
+    background: #8B1A1A;
     color: #FFFFFF;
     padding: 3px 6px;
     font-size: 11px;
@@ -482,7 +478,7 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
 .tos-body .big {
     font-family: 'Times New Roman', Times, serif;
     font-size: 1.4rem; font-weight: bold;
-    color: #000000; margin-bottom: 10px;
+    color: #8B1A1A; margin-bottom: 10px;
 }
 .tos-body .msg {
     font-weight: bold; color: #CC0000;
@@ -498,7 +494,7 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     font-family: Verdana, Tahoma, Arial, sans-serif;
     font-size: 11px; font-weight: bold; cursor: pointer;
 }
-.tos-ok:hover { background: #E0DCD0; color: #0000CC; }
+.tos-ok:hover { background: #E0DCD0; color: #8B1A1A; }
 .tos-ok:active {
     border-top: 1px solid #808080;
     border-left: 1px solid #808080;
@@ -509,29 +505,25 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
 /* ─── FOOTER ─── */
 .footer {
     margin-top: 24px; padding: 12px 4px;
-    border-top: 1px solid #C8C8C0;
+    border-top: 1px solid #7A1515;
     font-size: 10px; color: #888888;
     text-align: center; line-height: 1.6;
 }
-.footer a { color: #0000CC; text-decoration: underline; }
-.footer a:hover { color: #CC0000; }
+.footer a { color: #8B1A1A; text-decoration: underline; }
+.footer a:hover { color: #A52222; }
 
 /* ─── MOBILE ─── */
 @media (max-width: 480px) {
     html, body { font-size: 10px; }
     .page-wrap { padding: 12px 8px 30px; }
-    #typewriter { font-size: 1.6rem; }
     .link-grid { grid-template-columns: 1fr; }
     .product-item { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
 
 /* ─── PHONE: FRAMES FIT INSIDE VIEWPORT ─── */
 @media (max-width: 700px) {
-    .logo-frame {
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 10;
+    .faces-frame {
+        height: 180px;
     }
     .sampad-frame {
         width: 100%;
@@ -559,6 +551,9 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     .sampad-frame {
         max-width: 120px;
     }
+    .faces-frame {
+        height: 160px;
+    }
 }
 </style>
 </head>
@@ -566,199 +561,201 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
 
 <div class="custom-cursor" id="customCursor"></div>
 
-<!-- BANNER -->
-<div class="banner-wrap">
-    <img src="banner.png" alt="Cleetus Banner" />
-</div>
+<!-- SITE SHELL: black background fills ultrawide edges -->
+<div class="site-shell">
 
-<!-- MAIN PAGE -->
-<div id="mainPage">
-    <div class="page-wrap">
+    <!-- BANNER -->
+    <div class="banner-wrap">
+        <img src="banner.png" alt="Cleetus Banner" />
+    </div>
 
-        <div class="header">
-            <h1 id="typewriter">
-                <span id="typed-text"></span><span class="cursor"></span>
-            </h1>
-            <div class="header-right">
-                <a href="#">Advanced Search</a> &middot;
-                <a href="#">Site Map</a>
-                <span id="accountArea"> &middot; <a href="login.html">Sign In</a></span>
+    <!-- MAIN PAGE -->
+    <div id="mainPage">
+        <div class="page-wrap">
+
+            <div class="header">
+                <div class="header-right">
+                    <a href="#">Advanced Search</a> &middot;
+                    <a href="#">Site Map</a>
+                    <span id="accountArea"> &middot; <a href="login.html">Sign In</a></span>
+                </div>
             </div>
-        </div>
 
-        <div class="link-bar">
-            <a href="#">Home</a>
-            <a href="#" id="exploitsLinkBar">Exploits</a>
-        </div>
+            <div class="link-bar">
+                <a href="#">Home</a>
+                <a href="#" id="exploitsLinkBar">Exploits</a>
+            </div>
 
-        <div class="main-grid">
+            <div class="main-grid">
 
-            <!-- LEFT SIDEBAR -->
-            <div class="left-col">
-                <div class="box">
-                    <div class="box-title">Featured Content</div>
-                    <div class="box-body" style="padding: 0;">
-                        <div class="marquee-container">
-                            <div class="marquee-track">
-                                <a href="https://whatwhatboy.com" target="_blank" rel="noopener">whatwhatboy.com</a>
-                                <span class="marquee-sep">•</span>
-                                <a href="https://wearentdevs.net" target="_blank" rel="noopener">wearentdevs.net</a>
-                                <span class="marquee-sep">•</span>
-                                <a href="https://getsolara.dev" target="_blank" rel="noopener">getsolara.dev</a>
-                                <span class="marquee-sep">•</span>
-                                <a href="https://yimmenu-gta5.com" target="_blank" rel="noopener">yimmenu-gta5.com</a>
-                                <span class="marquee-sep">•</span>
-                                <a href="https://getwave.gg" target="_blank" rel="noopener">getwave.gg</a>
+                <!-- LEFT SIDEBAR -->
+                <div class="left-col">
+                    <div class="box">
+                        <div class="box-title">Featured Content</div>
+                        <div class="box-body" style="padding: 0;">
+                            <div class="marquee-container">
+                                <div class="marquee-track">
+                                    <a href="https://whatwhatboy.com" target="_blank" rel="noopener">whatwhatboy.com</a>
+                                    <span class="marquee-sep">•</span>
+                                    <a href="https://wearentdevs.net" target="_blank" rel="noopener">wearentdevs.net</a>
+                                    <span class="marquee-sep">•</span>
+                                    <a href="https://getsolara.dev" target="_blank" rel="noopener">getsolara.dev</a>
+                                    <span class="marquee-sep">•</span>
+                                    <a href="https://yimmenu-gta5.com" target="_blank" rel="noopener">yimmenu-gta5.com</a>
+                                    <span class="marquee-sep">•</span>
+                                    <a href="https://getwave.gg" target="_blank" rel="noopener">getwave.gg</a>
+                                </div>
                             </div>
                         </div>
                     </div>
+
+                    <!-- ASCII faces animation (no box, no label) -->
+                    <div class="faces-frame">
+                        <iframe id="facesFrame" scrolling="no" frameborder="0" title="ASCII faces"></iframe>
+                    </div>
                 </div>
 
-                <!-- C++ logo animation -->
-                <div class="logo-frame">
-                    <canvas id="cppLogo"></canvas>
+                <!-- CENTER COLUMN -->
+                <div class="center-col">
+                    <div class="center-title">Quick Links</div>
+
+                    <div class="link-grid">
+                        <a href="#" id="exploitsLink">Exploits</a>
+                        <a href="#" id="schoolLink">School Projects</a>
+                        <a href="#">Agents</a>
+                    </div>
+
+                    <div class="btn-row">
+                        <a href="https://discord.gg/8qCDcjFH7c" class="btn-discord" target="_blank" rel="noopener">
+                            <svg class="discord-icon" viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S53.9,46,53.9,53,48.77,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.21,60,73.21,53s5-12.74,11.44-12.74S96.12,46,96.12,53,91,65.69,84.69,65.69Z"/>
+                            </svg>
+                            <span>Discord</span>
+                        </a>
+
+                        <a href="https://unknowncheats.me" class="btn-uc" target="_blank" rel="noopener">
+                            <svg class="uc-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                            </svg>
+                            <span>UnKnoWnCheaTs</span>
+                        </a>
+
+                        <a href="https://t.me/thycleetus" class="btn-telegram" target="_blank" rel="noopener">
+                            <svg class="telegram-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                            <span>Telegram</span>
+                        </a>
+                    </div>
                 </div>
-            </div>
 
-            <!-- CENTER COLUMN -->
-            <div class="center-col">
-                <div class="center-title">Quick Links</div>
-
-                <div class="link-grid">
-                    <a href="#" id="exploitsLink">Exploits</a>
-                    <a href="#" id="schoolLink">School Projects</a>
-                    <a href="#">Agents</a>
-                </div>
-
-                <div class="btn-row">
-                    <a href="https://discord.gg/8qCDcjFH7c" class="btn-discord" target="_blank" rel="noopener">
-                        <svg class="discord-icon" viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S53.9,46,53.9,53,48.77,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.21,60,73.21,53s5-12.74,11.44-12.74S96.12,46,96.12,53,91,65.69,84.69,65.69Z"/>
-                        </svg>
-                        <span>Discord</span>
-                    </a>
-
-                    <a href="https://unknowncheats.me" class="btn-uc" target="_blank" rel="noopener">
-                        <svg class="uc-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                        </svg>
-                        <span>UnKnoWnCheaTs</span>
-                    </a>
-
-                    <a href="https://t.me/thycleetus" class="btn-telegram" target="_blank" rel="noopener">
-                        <svg class="telegram-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                        </svg>
-                        <span>Telegram</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- RIGHT SIDEBAR: Live Chat -->
-            <div class="right-col">
-                <div class="box">
-                    <div class="box-title">Live Chat</div>
-                    <div class="box-body chat-box-body">
-                        <div class="chat-frame locked" id="chatFrame">
-                            <iframe src="https://www5.cbox.ws/box/?boxid=968021&boxtag=AnKX5H" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>
-                            <div class="chat-overlay">
-                                <div class="panel">
-                                    <div class="title">Members Only</div>
-                                    <p>Sign in to join the live chat.</p>
-                                    <a href="login.html" class="signin-btn">Sign In</a>
+                <!-- RIGHT SIDEBAR: Live Chat -->
+                <div class="right-col">
+                    <div class="box">
+                        <div class="box-title">Live Chat</div>
+                        <div class="box-body chat-box-body">
+                            <div class="chat-frame locked" id="chatFrame">
+                                <iframe src="https://www5.cbox.ws/box/?boxid=968021&boxtag=AnKX5H" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>
+                                <div class="chat-overlay">
+                                    <div class="panel">
+                                        <div class="title">Members Only</div>
+                                        <p>Sign in to join the live chat.</p>
+                                        <a href="login.html" class="signin-btn">Sign In</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+            </div>
+
+            <div class="footer">
+                <a href="#" class="tos-link">Terms of Service</a>
             </div>
 
         </div>
-
-        <div class="footer">
-            <a href="#" class="tos-link">Terms of Service</a>
-        </div>
-
     </div>
-</div>
 
-<!-- TEMPLATES PAGE -->
-<div id="templatesPage" style="display:none;">
-    <div class="page-wrap">
-        <div class="header">
-            <h1 class="templates-title">Templates</h1>
-            <div class="header-right">
-                <a href="#" class="back-link" data-target="mainPage">&laquo; Back to Home</a>
-            </div>
-        </div>
-
-        <div class="templates-grid">
-            <a href="https://t.me/thycleetus" target="_blank" rel="noopener" class="template-item">
-                <img src="po.png" alt="Template 1" />
-            </a>
-            <a href="https://t.me/thycleetus" target="_blank" rel="noopener" class="template-item">
-                <img src="pi.png" alt="Template 2" />
-            </a>
-        </div>
-
-        <div class="footer"><a href="#" class="tos-link">Terms of Service</a></div>
-    </div>
-</div>
-
-<!-- EXPLOITS PAGE -->
-<div id="exploitsPage" style="display:none;">
-    <div class="page-wrap">
-        <div class="header">
-            <h1 class="exploits-title">Exploits</h1>
-            <div class="header-right">
-                <a href="#" class="back-link" data-target="mainPage">&laquo; Back to Home</a>
-            </div>
-        </div>
-
-        <div class="exploit-item">
-            <span class="exploit-dot green"></span>
-            <div class="exploit-info">
-                <div class="exploit-name">cleetus universal</div>
-                <code class="exploit-code">loadstring(game:HttpGet("https://paste.msk-scripts.de/raw/7egDmQLa"))()</code>
-            </div>
-        </div>
-
-        <div class="exploit-item">
-            <span class="exploit-dot green"></span>
-            <div class="exploit-info">
-                <div class="exploit-name">cleetus arsenal gui</div>
-                <code class="exploit-code">loadstring(game:HttpGet("https://paste.msk-scripts.de/raw/uzwB4X8c"))()</code>
-            </div>
-        </div>
-
-        <div class="footer"><a href="#" class="tos-link">Terms of Service</a></div>
-    </div>
-</div>
-
-<!-- SCHOOL PROJECTS PAGE -->
-<div id="schoolPage" style="display:none;">
-    <div class="page-wrap">
-        <div class="header">
-            <div class="school-header">
-                <div class="sampad-frame">
-                    <iframe id="sampadFrame" scrolling="no" frameborder="0" title="Sampad emblem"></iframe>
+    <!-- TEMPLATES PAGE -->
+    <div id="templatesPage" style="display:none;">
+        <div class="page-wrap">
+            <div class="header">
+                <h1 class="templates-title">Templates</h1>
+                <div class="header-right">
+                    <a href="#" class="back-link" data-target="mainPage">&laquo; Back to Home</a>
                 </div>
             </div>
-            <div class="header-right">
-                <a href="#" class="back-link" data-target="mainPage">&laquo; Back to Home</a>
-            </div>
-        </div>
 
-        <div class="school-body">
-            <div class="school-project-item">
-                <span class="status-dot red"></span>
-                <span>Autism incorporated</span>
-                <span class="status-text">down for maintenance</span>
+            <div class="templates-grid">
+                <a href="https://t.me/thycleetus" target="_blank" rel="noopener" class="template-item">
+                    <img src="po.png" alt="Template 1" />
+                </a>
+                <a href="https://t.me/thycleetus" target="_blank" rel="noopener" class="template-item">
+                    <img src="pi.png" alt="Template 2" />
+                </a>
             </div>
-        </div>
 
-        <div class="footer"><a href="#" class="tos-link">Terms of Service</a></div>
+            <div class="footer"><a href="#" class="tos-link">Terms of Service</a></div>
+        </div>
     </div>
+
+    <!-- EXPLOITS PAGE -->
+    <div id="exploitsPage" style="display:none;">
+        <div class="page-wrap">
+            <div class="header">
+                <h1 class="exploits-title">Exploits</h1>
+                <div class="header-right">
+                    <a href="#" class="back-link" data-target="mainPage">&laquo; Back to Home</a>
+                </div>
+            </div>
+
+            <div class="exploit-item">
+                <span class="exploit-dot green"></span>
+                <div class="exploit-info">
+                    <div class="exploit-name">cleetus universal</div>
+                    <code class="exploit-code">loadstring(game:HttpGet("https://paste.msk-scripts.de/raw/7egDmQLa"))()</code>
+                </div>
+            </div>
+
+            <div class="exploit-item">
+                <span class="exploit-dot green"></span>
+                <div class="exploit-info">
+                    <div class="exploit-name">cleetus arsenal gui</div>
+                    <code class="exploit-code">loadstring(game:HttpGet("https://paste.msk-scripts.de/raw/uzwB4X8c"))()</code>
+                </div>
+            </div>
+
+            <div class="footer"><a href="#" class="tos-link">Terms of Service</a></div>
+        </div>
+    </div>
+
+    <!-- SCHOOL PROJECTS PAGE -->
+    <div id="schoolPage" style="display:none;">
+        <div class="page-wrap">
+            <div class="header">
+                <div class="school-header">
+                    <div class="sampad-frame">
+                        <iframe id="sampadFrame" scrolling="no" frameborder="0" title="Sampad emblem"></iframe>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <a href="#" class="back-link" data-target="mainPage">&laquo; Back to Home</a>
+                </div>
+            </div>
+
+            <div class="school-body">
+                <div class="school-project-item">
+                    <span class="status-dot red"></span>
+                    <span>Autism incorporated</span>
+                    <span class="status-text">down for maintenance</span>
+                </div>
+            </div>
+
+            <div class="footer"><a href="#" class="tos-link">Terms of Service</a></div>
+        </div>
+    </div>
+
 </div>
 
 <!-- TERMS OF SERVICE MODAL -->
@@ -785,37 +782,6 @@ try {
 } catch (e) {}
 
 function $(id) { return document.getElementById(id); }
-
-/* ─── TYPEWRITER ─── */
-(function typewriter() {
-    var target = $('typed-text');
-    if (!target) return;
-    var word = 'Cleetus';
-    var idx = 0;
-    var deleting = false;
-    var speed = 160;
-
-    function step() {
-        if (!deleting) {
-            target.textContent = word.substring(0, idx + 1);
-            idx++;
-            if (idx === word.length) {
-                deleting = true;
-                speed = 2400;
-                setTimeout(function () { speed = 90; }, 2400);
-            }
-        } else {
-            target.textContent = word.substring(0, idx - 1);
-            idx--;
-            if (idx === 0) {
-                deleting = false;
-                speed = 140;
-            }
-        }
-        setTimeout(step, speed);
-    }
-    step();
-})();
 
 /* ─── PAGE NAVIGATION ─── */
 function showPage(targetId) {
@@ -909,216 +875,6 @@ setTimeout(bindAll, 0);
 })();
 </script>
 
-<!-- C++ LOGO ANIMATION -->
-<script>
-(function () {
-    var canvas = document.getElementById('cppLogo');
-    if (!canvas) return;
-
-    var gl = canvas.getContext('webgl', {
-        antialias: false, alpha: true, premultipliedAlpha: false,
-        depth: false, stencil: false, preserveDrawingBuffer: false
-    }) || canvas.getContext('experimental-webgl', { alpha: true, premultipliedAlpha: false });
-    if (!gl) return;
-
-    var VS = `
-        attribute vec2 aPos;
-        void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
-    `;
-
-    var FS = `
-        precision highp float;
-        uniform vec2  uRes;
-        uniform float uT;
-        const float AP = 0.8660254;
-        const float HH = 0.20;
-        float Cl(float v) { return clamp(v, 0.0, 1.0); }
-
-        void faceColor(float x, float y, out float r, out float g, out float b) {
-            float k = Cl(0.5 + 0.5 * x * 0.8 - 0.25 * y);
-            r = 0.00 + 0.02 * k;
-            g = 0.36 - 0.10 * k;
-            b = 0.62 - 0.12 * k;
-            float ex = x + 0.28;
-            float rr = sqrt(ex * ex + y * y);
-            float an = abs(atan(y, ex));
-            bool w = (rr < 0.47 && rr > 0.29 && an > 0.78);
-            float c1 = x - 0.36;
-            float c2 = x - 0.63;
-            if (abs(c1) < 0.11 && abs(y) < 0.04) w = true;
-            if (abs(c1) < 0.04 && abs(y) < 0.11) w = true;
-            if (abs(c2) < 0.11 && abs(y) < 0.04) w = true;
-            if (abs(c2) < 0.04 && abs(y) < 0.11) w = true;
-            if (w) { r = 0.97; g = 0.98; b = 1.0; }
-        }
-
-        void shade(vec3 o, vec3 d, float ang, float tilt, out vec3 col, out float alpha) {
-            float ca = cos(ang), sa = sin(ang);
-            float ct = cos(tilt), st = sin(tilt);
-            vec3 po;
-            po.x =  o.x * ca - o.z * sa;
-            po.z =  o.x * sa + o.z * ca;
-            po.y =  o.y * ct + po.z * st;
-            po.z = -o.y * st + po.z * ct;
-            vec3 pd;
-            pd.x =  d.x * ca - d.z * sa;
-            pd.z =  d.x * sa + d.z * ca;
-            pd.y =  d.y * ct + pd.z * st;
-            pd.z = -d.y * st + pd.z * ct;
-            vec3 L = vec3(-0.35, 0.55, 0.76);
-            vec3 L2;
-            L2.x =  L.x * ca - L.z * sa;
-            L2.z =  L.x * sa + L.z * ca;
-            L2.y =  L.y * ct + L2.z * st;
-            L2.z = -L.y * st + L2.z * ct;
-
-            float tin  = -1e9;
-            float tout =  1e9;
-            int  face  = -1;
-            bool hit   = true;
-
-            for (int k = 0; k < 6; k++) {
-                float nx = 0.0, ny = 0.0;
-                if      (k == 0) { nx =  1.0; ny =  0.0; }
-                else if (k == 1) { nx =  0.5; ny =  0.8660254; }
-                else if (k == 2) { nx = -0.5; ny =  0.8660254; }
-                else if (k == 3) { nx = -1.0; ny =  0.0; }
-                else if (k == 4) { nx = -0.5; ny = -0.8660254; }
-                else             { nx =  0.5; ny = -0.8660254; }
-                float den = nx * pd.x + ny * pd.y;
-                float num = AP - (nx * po.x + ny * po.y);
-                if (abs(den) < 1e-6) { if (num < 0.0) hit = false; continue; }
-                float tt = num / den;
-                if (den < 0.0) { if (tt > tin)  { tin  = tt; face = k; } }
-                else           { if (tt < tout) { tout = tt; } }
-            }
-            if (hit) {
-                if (abs(pd.z) < 1e-6) {
-                    if (abs(po.z) > HH) hit = false;
-                } else {
-                    float t1 = (-HH - po.z) / pd.z;
-                    float t2 = ( HH - po.z) / pd.z;
-                    float te = min(t1, t2);
-                    float tx = max(t1, t2);
-                    if (te > tin)  { tin  = te; face = (pd.z > 0.0) ? 6 : 7; }
-                    if (tx < tout) { tout = tx; }
-                }
-            }
-
-            col   = vec3(0.0);
-            alpha = 0.0;
-            if (!hit || tin > tout || tout < 0.0 || face < 0) return;
-
-            float hx = po.x + pd.x * tin;
-            float hy = po.y + pd.y * tin;
-            vec3 n;
-            vec3 albedo;
-
-            if (face < 6) {
-                float nx = 0.0, ny = 0.0;
-                if      (face == 0) { nx =  1.0; ny =  0.0; }
-                else if (face == 1) { nx =  0.5; ny =  0.8660254; }
-                else if (face == 2) { nx = -0.5; ny =  0.8660254; }
-                else if (face == 3) { nx = -1.0; ny =  0.0; }
-                else if (face == 4) { nx = -0.5; ny = -0.8660254; }
-                else                { nx =  0.5; ny = -0.8660254; }
-                n = vec3(nx, ny, 0.0);
-                float s = 0.5 + 0.5 * hy;
-                albedo = vec3(0.00, 0.20 + 0.12 * s, 0.38 + 0.18 * s);
-            } else {
-                n = vec3(0.0, 0.0, (face == 7) ? 1.0 : -1.0);
-                float fx = (face == 7) ? hx : -hx;
-                float r, g, b;
-                faceColor(fx, hy, r, g, b);
-                albedo = vec3(r, g, b);
-            }
-
-            float dif = Cl(dot(n, L2));
-            vec3  Hv   = normalize(L2 - pd);
-            float spec = pow(Cl(dot(n, Hv)), 40.0) * 0.55;
-            float sweep = exp(-pow((hx * 0.8 + hy * 0.6 - (sin(uT * 0.9) * 1.1)) * 5.0, 2.0)) * 0.22;
-            float lit   = 0.42 + 0.62 * dif;
-            float sideMask = (face >= 6) ? 1.0 : 0.3;
-            col   = albedo * lit + vec3(spec) + vec3(sweep * sideMask);
-            alpha = 1.0;
-        }
-
-        void main() {
-            vec2 uv = (gl_FragCoord.xy / uRes) * 2.0 - 1.0;
-            float aspect = uRes.x / uRes.y;
-            float th = max(1.35, 1.7 / aspect) / 4.4;
-            vec3  accum = vec3(0.0);
-            float aAcc  = 0.0;
-            for (int sy = 0; sy < 2; sy++) {
-                for (int sx = 0; sx < 2; sx++) {
-                    vec2 off = (vec2(float(sx), float(sy)) - 0.5) * 0.5 / uRes;
-                    vec2 p = uv + off * 2.0;
-                    vec2 q = vec2(p.x * aspect * th, p.y * th);
-                    float l = sqrt(q.x * q.x + q.y * q.y + 1.0);
-                    vec3 rd = vec3(q.x / l, q.y / l, -1.0 / l);
-                    vec3 c; float a;
-                    shade(vec3(0.0, 0.0, 4.4), rd, uT * 1.5, 0.22 * sin(uT * 0.7), c, a);
-                    accum += c;
-                    aAcc  += a;
-                }
-            }
-            accum /= 4.0;
-            aAcc  /= 4.0;
-            gl_FragColor = vec4(accum, aAcc);
-        }
-    `;
-
-    function compile(type, src) {
-        var s = gl.createShader(type);
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        return s;
-    }
-    var vs = compile(gl.VERTEX_SHADER, VS);
-    var fs = compile(gl.FRAGMENT_SHADER, FS);
-    var prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    gl.useProgram(prog);
-
-    var buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-    var aPos = gl.getAttribLocation(prog, 'aPos');
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-    var uRes = gl.getUniformLocation(prog, 'uRes');
-    var uT   = gl.getUniformLocation(prog, 'uT');
-
-    function resize() {
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var w = Math.max(1, Math.floor(canvas.clientWidth  * dpr));
-        var h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
-        if (canvas.width !== w || canvas.height !== h) {
-            canvas.width  = w;
-            canvas.height = h;
-            gl.viewport(0, 0, w, h);
-        }
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    var t0 = performance.now();
-    function frame(now) {
-        resize();
-        gl.uniform2f(uRes, canvas.width, canvas.height);
-        gl.uniform1f(uT, (now - t0) / 1000.0);
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-})();
-</script>
-
 <!-- SAMPAD 3D LOGO ANIMATION (8-slice CSS stack, isolated in iframe) -->
 <script>
 (function () {
@@ -1160,6 +916,125 @@ setTimeout(bindAll, 0);
 '<\/script></body></html>';
 
     frame.srcdoc = SAMPAD_HTML;
+})();
+</script>
+
+<!-- ASCII FACES (iframe, no box, no label) -->
+<script>
+(function () {
+    var frame = document.getElementById('facesFrame');
+    if (!frame) return;
+
+    var HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
+'<style>' +
+':root{color-scheme:light dark}' +
+'html,body{margin:0;height:100%;overflow:hidden;background:#f3f3f1}' +
+'canvas{position:fixed;inset:0;width:100%;height:100%}' +
+'</style></head><body>' +
+'<canvas id="c"></canvas>' +
+'<script>' +
+'(function(){' +
+'var S=320,COLS=70,RAMP=" .:-=+*#%@",AMP=3;' +
+'var T=[{bg:"#f3f3f1",fg:"#0d0d0d"},{bg:"#0b0d10",fg:"#eef0f3"}],th=0;' +
+'var cv=document.getElementById("c"),ctx=cv.getContext("2d");' +
+'function theme(){document.documentElement.style.background=document.body.style.background=T[th].bg;}' +
+'theme();' +
+'function mk(){var c=document.createElement("canvas");c.width=c.height=S;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,S,S);g.fillStyle="#000";g.strokeStyle="#000";g.lineCap="round";g.lineJoin="round";return c;}' +
+'function ell(g,x,y,rx,ry,a,b){g.beginPath();g.ellipse(x*S,y*S,rx*S,ry*S,0,a||0,b===undefined?Math.PI*2:b);g.fill();}' +
+'function box(g,x,y,w,h){g.beginPath();if(g.roundRect){g.roundRect(x*S,y*S,w*S,h*S,.008*S);}else{g.rect(x*S,y*S,w*S,h*S);}g.fill();}' +
+'function faceA(){' +
+'var c=mk(),g=c.getContext("2d");' +
+'ell(g,.40,.30,.032,.09);ell(g,.60,.30,.032,.09);' +
+'g.beginPath();g.moveTo(.27*S,.57*S);g.quadraticCurveTo(.50*S,.63*S,.73*S,.56*S);' +
+'g.quadraticCurveTo(.66*S,.88*S,.50*S,.87*S);g.quadraticCurveTo(.34*S,.88*S,.27*S,.57*S);g.fill();' +
+'g.fillStyle="#fff";' +
+'var tx=[.325,.395,.465,.535,.605],tm={1:1,3:1},th2={0:.05,2:.09,4:.06};' +
+'for(var i=0;i<5;i++){if(tm[i])continue;box(g,tx[i],.605,.06,th2[i]||.09);}' +
+'var bx=[.375,.445,.515,.585],bm={1:1},bh={0:.05,2:.09,3:.065};' +
+'for(var j=0;j<4;j++){if(bm[j])continue;box(g,bx[j],.715,.06,bh[j]||.09);}' +
+'return c;}' +
+'function faceB(){' +
+'var c=mk(),g=c.getContext("2d");' +
+'g.lineWidth=.032*S;' +
+'g.beginPath();g.moveTo(.32*S,.37*S);g.bezierCurveTo(.31*S,.25*S,.41*S,.22*S,.44*S,.31*S);g.bezierCurveTo(.46*S,.35*S,.45*S,.37*S,.47*S,.36*S);g.stroke();' +
+'ell(g,.40,.42,.026,.058);' +
+'g.lineWidth=.03*S;g.beginPath();g.moveTo(.50*S,.40*S);g.lineTo(.67*S,.26*S);g.stroke();' +
+'ell(g,.58,.42,.05,.034,0,Math.PI);' +
+'g.beginPath();g.moveTo(.30*S,.68*S);g.bezierCurveTo(.39*S,.82*S,.59*S,.81*S,.70*S,.61*S);g.bezierCurveTo(.59*S,.75*S,.41*S,.76*S,.30*S,.68*S);g.fill();' +
+'return c;}' +
+'var faces=[faceA(),faceB()];' +
+'var cols,rows,cw,lh,fs,gx,gy,P=[];' +
+'function toGrid(src){' +
+'var d=src.getContext("2d").getImageData(0,0,S,S).data,n=S*S,sum=0,i;' +
+'for(i=0;i<n;i++)sum+=d[i*4];' +
+'var inv=(sum/n)<110,out=new Float32Array(cols*rows),mxv=.0001,cH=S/rows,cW=S/cols;' +
+'for(var r=0;r<rows;r++){var y0=Math.floor(r*cH),y1=Math.max(y0+1,Math.floor((r+1)*cH));' +
+'for(var c=0;c<cols;c++){var x0=Math.floor(c*cW),x1=Math.max(x0+1,Math.floor((c+1)*cW)),s=0,k=0;' +
+'for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++){var v=d[(y*S+x)*4]/255;s+=inv?v:1-v;k++;}' +
+'var a=s/k;out[r*cols+c]=a;if(a>mxv)mxv=a;}}' +
+'for(i=0;i<out.length;i++)out[i]=Math.min(1,out[i]/mxv);' +
+'return out;}' +
+'function glyph(v){var i=Math.round(Math.pow(v,.7)*(RAMP.length-1));if(i<1)i=1;return RAMP.charAt(Math.min(i,RAMP.length-1));}' +
+'function rebuild(){' +
+'var L=[0,1].map(function(k){var g=toGrid(faces[k]),a=[];' +
+'for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var v=g[r*cols+c];if(v>.1)a.push([c,r,v]);}return a;});' +
+'var A=L[0],B=L[1],NA=A.length,NB=B.length;P=[];' +
+'if(!NA||!NB)return;' +
+'var M=Math.max(NA,NB);' +
+'for(var k=0;k<M;k++){' +
+'var a=A[Math.floor(k*NA/M)],b=B[Math.floor(k*NB/M)],vx=b[0]-a[0],vy=b[1]-a[1],len=Math.sqrt(vx*vx+vy*vy)||1;' +
+'P.push({sx:a[0],sy:a[1],dx:b[0],dy:b[1],ga:glyph(a[2]),gb:glyph(b[2]),h:Math.random(),px:-vy/len,py:vx/len});}}' +
+'function layout(){' +
+'var dpr=window.devicePixelRatio||1,W=innerWidth,H=innerHeight;' +
+'cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);' +
+'ctx.font="100px Courier New,Consolas,Menlo,monospace";' +
+'var w100=ctx.measureText("M").width||60;' +
+'cols=COLS;rows=Math.round(COLS*w100/100);' +
+'fs=Math.floor(Math.min(W*.94/(cols*w100/100),H*.88/rows));' +
+'cw=fs*w100/100;lh=fs;gx=(W-cols*cw)/2;gy=(H-rows*lh)/2-2;' +
+'ctx.font="700 "+fs+"px Courier New,Consolas,Menlo,monospace";ctx.textAlign="center";ctx.textBaseline="middle";' +
+'rebuild();}' +
+'layout();addEventListener("resize",layout);' +
+'function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}' +
+'var LOOP=9.2;' +
+'function frame(ms){' +
+'var t=ms/1000,u=t%LOOP,moving=false,dir=1,p=0,hold=0;' +
+'if(u<2.2){hold=0;}else if(u<4.6){moving=true;dir=1;p=(u-2.2)/2.4;}' +
+'else if(u<6.8){hold=1;}else{moving=true;dir=-1;p=(u-6.8)/2.4;}' +
+'ctx.fillStyle=T[th].bg;ctx.fillRect(0,0,innerWidth,innerHeight);' +
+'ctx.fillStyle=T[th].fg;' +
+'for(var i=0;i<P.length;i++){' +
+'var q=P[i],ts,x,y;' +
+'if(moving){' +
+'var e=ease(Math.min(1,Math.max(0,p*1.45-q.h*.45)));' +
+'ts=dir>0?e:1-e;' +
+'var sw=Math.sin(Math.PI*ts)*AMP*(q.h*2-1);' +
+'x=q.sx+(q.dx-q.sx)*ts+sw*q.px;y=q.sy+(q.dy-q.sy)*ts+sw*q.py;' +
+'}else{' +
+'ts=hold;' +
+'x=(ts?q.dx:q.sx)+Math.sin(t*1.7+q.h*20)*.12;y=(ts?q.dy:q.sy)+Math.cos(t*1.4+q.h*17)*.12;' +
+'}' +
+'ctx.fillText(ts<.5?q.ga:q.gb,gx+(x+.5)*cw,gy+(y+.5)*lh);' +
+'}' +
+'requestAnimationFrame(frame);}' +
+'requestAnimationFrame(frame);' +
+'function useFiles(list){' +
+'var files=[].slice.call(list).filter(function(f){return /^image\\//.test(f.type);}).slice(0,2);' +
+'files.forEach(function(f,k){' +
+'var img=new Image();img.onload=function(){' +
+'var c=mk(),g=c.getContext("2d"),s=Math.min(S/img.width,S/img.height);' +
+'g.drawImage(img,(S-img.width*s)/2,(S-img.height*s)/2,img.width*s,img.height*s);' +
+'faces[k]=c;rebuild();URL.revokeObjectURL(img.src);' +
+'};img.src=URL.createObjectURL(f);' +
+'});}' +
+'addEventListener("dragover",function(e){e.preventDefault();});' +
+'addEventListener("drop",function(e){e.preventDefault();useFiles(e.dataTransfer.files);});' +
+'addEventListener("dblclick",function(){th=1-th;theme();});' +
+'})();' +
+'<\/script></body></html>';
+
+    frame.srcdoc = HTML;
 })();
 </script>
 
