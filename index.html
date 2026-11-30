@@ -51,15 +51,23 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     min-height: 100vh;
 }
 
-/* ─── BANNER ─── */
+/* ─── BANNER (ASCII Animated) ─── */
 .banner-wrap {
     width: 100%; 
-    background: #000000; /* Changed to black so the sides match the shell */
-    text-align: center;
-    padding: 0; 
-    border-bottom: 1px solid #7A1515;
+    background: #000000;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    /* border-bottom removed to fix the red line glitch */
 }
-.banner-wrap img { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; }
+.banner-wrap iframe {
+    display: block;
+    width: 1000px;
+    max-width: 100%;
+    height: 110px; /* Gives enough height for the portrait and text */
+    border: 0;
+    background: transparent;
+}
 
 /* ─── LAYOUT ─── */
 .page-wrap {
@@ -545,6 +553,9 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
     .chat-frame {
         height: 320px;
     }
+    .banner-wrap iframe {
+        height: 70px; /* Smaller height for mobile banner */
+    }
 }
 
 @media (max-width: 400px) {
@@ -567,9 +578,9 @@ a, button, input, textarea, select { cursor: none; font-family: Verdana, Tahoma,
 <!-- SITE SHELL: black background fills ultrawide edges -->
 <div class="site-shell">
 
-    <!-- BANNER -->
+    <!-- BANNER (ASCII Animated) -->
     <div class="banner-wrap">
-        <img src="banner.png" alt="Cleetus Banner" />
+        <iframe id="asciiBannerFrame" scrolling="no" frameborder="0" title="ASCII Banner"></iframe>
     </div>
 
     <!-- MAIN PAGE -->
@@ -875,6 +886,126 @@ setTimeout(bindAll, 0);
     });
     document.addEventListener('mousedown', function () { cursor.classList.add('click'); });
     document.addEventListener('mouseup', function () { cursor.classList.remove('click'); });
+})();
+</script>
+
+<!-- ASCII ANIMATED BANNER -->
+<script>
+(function () {
+    var frame = document.getElementById('asciiBannerFrame');
+    if (!frame) return;
+
+    var HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+'<meta name="viewport" content="width=device-width, initial-scale=1">' +
+'<style>' +
+':root { color-scheme: dark; }' +
+'* { box-sizing: border-box; }' +
+'html, body {' +
+'  width: 100%; height: 100%; margin: 0; overflow: hidden;' +
+'  background: #000000 !important;' +
+'}' +
+'body { font-family: Consolas, "Courier New", monospace; }' +
+'.banner {' +
+'  display: flex; align-items: center; justify-content: space-between;' +
+'  gap: clamp(8px, 1.2vw, 24px);' +
+'  width: 100vw; height: 100%;' +
+'  padding: 0 clamp(6px, 1vw, 20px);' +
+'  overflow: hidden; background: #000000;' +
+'}' +
+'.portrait { display: flex; flex: 0 0 auto; align-items: center; height: 100%; min-width: 0; }' +
+'.portrait pre {' +
+'  margin: 0; color: transparent;' +
+'  font: 1em/1.2 Consolas, "Courier New", monospace;' +
+'  font-size: clamp(2px, min(0.24vw, 4.5px), 4.5px);' +
+'  letter-spacing: 0; white-space: pre; user-select: none;' +
+'}' +
+'.portrait span[style*="#ffffff"] { color: transparent !important; }' +
+'.word {' +
+'  flex: 0 0 auto; margin: 0 clamp(8px, 2vw, 32px) 0 auto; color: #ff1416;' +
+'  font: 700 clamp(5px, min(0.52vw, 10px), 10px)/1 Consolas, "Courier New", monospace;' +
+'  letter-spacing: 0; white-space: pre; user-select: none;' +
+'}' +
+'@media (max-width: 560px) {' +
+'  .banner { gap: 8px; padding-inline: 6px; }' +
+'  .word { margin-right: 4px; }' +
+'}' +
+'</style></head><body>' +
+'<main class="banner" role="img" aria-label="Cleetus">' +
+'<div class="portrait" aria-hidden="true"><pre> <span style="color:#ff9da4">▒</span><span style="color:#ff7781">█</span><span style="color:#ff7b82">█</span><span style="color:#ff565e">█</span><span style="color:#ff4a4e">█</span><span style="color:#ff3439">█</span><span style="color:#ff8993">▒</span>                 \n' +
+'<span style="color:#ff4248">▓</span><span style="color:#ff7a81">█</span><span style="color:#ff8a8f">█</span><span style="color:#ff6871">█</span><span style="color:#ff5d66">█</span><span style="color:#ff494f">█</span><span style="color:#da3039">█</span><span style="color:#bc252c">█</span><span style="color:#a42025">█</span><span style="color:#c04f57">░</span>               \n' +
+'<span style="color:#ff3435">█</span><span style="color:#ff393b">█</span><span style="color:#ff4449">█</span><span style="color:#ff545c">█</span><span style="color:#de3b40">█</span><span style="color:#ad2a2b">█</span><span style="color:#ad282b">█</span><span style="color:#ac282a">█</span><span style="color:#a82428">█</span><span style="color:#ffff2c">█</span><span style="color:#ffff39">░</span><span style="color:#ffff45">░</span><span style="color:#ffff84">░</span>            \n' +
+'<span style="color:#ff8888">▓</span><span style="color:#db3236">█</span><span style="color:#a4272a">█</span><span style="color:#a62528">█</span><span style="color:#a7262a">█</span><span style="color:#ac272a">█</span><span style="color:#b6282e">█</span><span style="color:#ffff2c">█</span><span style="color:#ffff49">█</span><span style="color:#ffff46">█</span><span style="color:#ffff1e">█</span><span style="color:#ffff26">█</span><span style="color:#ffff13">█</span><span style="color:#c7c713">█</span>           \n' +
+' <span style="color:#a93232">▒</span><span style="color:#a7262a">█</span><span style="color:#ffff1d">█</span><span style="color:#ffff18">█</span><span style="color:#b3b412">█</span><span style="color:#b4b412">█</span><span style="color:#ffff12">█</span><span style="color:#f2f217">█</span><span style="color:#d6d517">█</span><span style="color:#888628">█</span><span style="color:#b8b812">█</span><span style="color:#bec012">█</span><span style="color:#d1d012">█</span><span style="color:#fcf767">░</span>          \n' +
+'  <span style="color:#ffff17">▓█</span><span style="color:#ffff18">█</span><span style="color:#b4b613">█</span><span style="color:#b4b412">█</span><span style="color:#ffff12">██</span><span style="color:#e3e216">█</span><span style="color:#c7ca14">█</span><span style="color:#b1b212">█</span><span style="color:#c2c512">█</span><span style="color:#d5d512">█</span><span style="color:#ffff8e">░</span>          \n' +
+'  <span style="color:#ffff16">▒█</span><span style="color:#ffff17">█</span><span style="color:#ffff21">█</span><span style="color:#ff1416">███</span><span style="color:#6d6b1e">██</span><span style="color:#ffff12">█</span><span style="color:#ffff13">█</span><span style="color:#ffff12">█</span><span style="color:#ffff13">███▓▓▒</span><span style="color:#ffff30">░</span>    \n' +
+'   <span style="color:#ffff13">▓</span><span style="color:#ffff16">▓</span><span style="color:#ff1414">▓</span><span style="color:#ff1416">█████</span><span style="color:#ffff12">████</span><span style="color:#ffff13">██████</span><span style="color:#ffff12">█</span><span style="color:#ffff13">█▓</span><span style="color:#ffff1a">▓</span>\n' +
+'     <span style="color:#ffd8d9">░</span><span style="color:#ff1416">█████</span><span style="color:#ffff12">██████</span><span style="color:#ffff16">█</span><span style="color:#b3b412">█</span><span style="color:#b4b412">██████</span>\n' +
+'      <span style="color:#ff1314">██</span><span style="color:#ff1416">███</span><span style="color:#ffff12">██████</span><span style="color:#ffff17">█</span><span style="color:#b4b613">█</span><span style="color:#b4b412">█████▓</span>\n' +
+'      <span style="color:#ff1314">████</span><span style="color:#ff1416">███</span><span style="color:#ffff12">████</span><span style="color:#b4b412">█</span><span style="color:#b4b613">█</span><span style="color:#b4b412">█████▒</span>\n' +
+'      <span style="color:#78828c">▓</span><span style="color:#424d57">██</span><span style="color:#ff1314">███</span><span style="color:#ff1416">█</span><span style="color:#c81213">█</span><span style="color:#ffff12">███</span><span style="color:#b3b612">█</span><span style="color:#b4b412">██████</span> \n' +
+'      <span style="color:#53606b">▓██</span><span style="color:#6b7780">█</span><span style="color:#6d767e">██</span><span style="color:#ff1314">█</span><span style="color:#445461">████</span><span style="color:#b4b612">█</span><span style="color:#b4b613">▓</span><span style="color:#b6b613">▒</span><span style="color:#b3b412">░</span>    \n' +
+'      <span style="color:#7b858b">▓</span><span style="color:#354552">██████████</span><span style="color:#82868e">▒</span>       \n' +
+'       <span style="color:#57626c">▓</span><span style="color:#778189">███</span><span style="color:#67707a">██████</span><span style="color:#aab1ba">▓</span>       \n' +
+'         <span style="color:#404c54">▒</span> <span style="color:#a7b2b7">█</span><span style="color:#52606a">█████</span><span style="color:#5a646e">█</span></pre></div>' +
+'<pre class="word" id="word" aria-hidden="true"></pre>' +
+'</main>' +
+'<script>' +
+'(() => {' +
+'  const word = "Cleetus";' +
+'  const font = {' +
+'    C: ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],' +
+'    l: ["11000", "01000", "01000", "01000", "01000", "01000", "00110"],' +
+'    e: ["00000", "01110", "10001", "11111", "10000", "10001", "01110"],' +
+'    t: ["00100", "00100", "11111", "00100", "00100", "00101", "00010"],' +
+'    u: ["00000", "10001", "10001", "10001", "10001", "10011", "01101"],' +
+'    s: ["00000", "01111", "10000", "01110", "00001", "10001", "01110"]' +
+'  };' +
+'  const rowColors = ["#ff1416", "#ff1314", "#ffff12", "#b4b412", "#778189", "#52636a", "#354552"];' +
+'  const target = document.getElementById("word");' +
+'  function draw(visibleLetters) {' +
+'    const lines = [];' +
+'    for (let row = 0; row < 7; row++) {' +
+'      let line = "";' +
+'      for (let col = 0; col < word.length; col++) {' +
+'        if (col > 0) line += "  ";' +
+'        if (col >= visibleLetters) {' +
+'          line += "          ";' +
+'          continue;' +
+'        }' +
+'        for (const pixel of font[word[col]][row]) {' +
+'          line += pixel === "1"' +
+'            ? `<span style="color:${rowColors[row]}">##</span>`' +
+'            : "  ";' +
+'        }' +
+'      }' +
+'      lines.push(line);' +
+'    }' +
+'    target.innerHTML = lines.join("\\n");' +
+'  }' +
+'  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {' +
+'    draw(word.length);' +
+'    return;' +
+'  }' +
+'  let visible = 0;' +
+'  let deleting = false;' +
+'  function animate() {' +
+'    visible += deleting ? -1 : 1;' +
+'    draw(visible);' +
+'    if (!deleting && visible === word.length) {' +
+'      deleting = true;' +
+'      window.setTimeout(animate, 1100);' +
+'    } else if (deleting && visible === 0) {' +
+'      deleting = false;' +
+'      window.setTimeout(animate, 500);' +
+'    } else {' +
+'      window.setTimeout(animate, deleting ? 90 : 155);' +
+'    }' +
+'  }' +
+'  animate();' +
+'})();' +
+'<\/script></body></html>';
+
+    frame.srcdoc = HTML;
 })();
 </script>
 
